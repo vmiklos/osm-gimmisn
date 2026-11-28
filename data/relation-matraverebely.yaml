@@ -1,6 +1,6 @@
 missing-streets: 'yes'
 refstreets:
-  'A sor': 'Kányás A sor'
+  'A sor': 'Kányás Á sor'
   'Arany János utca': 'Kányás Arany János út'
   'Ady Endre utca': 'Ady Endre út'
   'Alkotmány utca': 'Alkotmány út'
@@ -22,10 +22,13 @@ refstreets:
   'Zagyva utca': 'Zagyva út'
 # street-filters:
   # tanya
-# osm-street-filters:
+osm-street-filters:
   # átlógó utcák
   # nem igazi utcák
+  - Gyóntatóudvar
+  - Szálláska-völgy
   # parkok, sétányok
+  - Templomkert
 source: survey
 housenumber-letters: true
 inactive: false
