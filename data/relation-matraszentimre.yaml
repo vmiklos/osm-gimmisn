@@ -5,6 +5,7 @@ refstreets:
   'Kodály Zoltán sétány': 'Kodály Zoltán utca'
   'Kossuth utca': 'Kossuth Lajos utca'
   'Narád út': 'Narád utca'
+  'II. Rákóczi Ferenc utca': 'Rákóczi Ferenc utca'
   'Zrínyi utca': 'Zrínyi Miklós utca'
 street-filters:
   # ismeretlen
@@ -12,8 +13,10 @@ street-filters:
   - Szepánrét telep
   # nem igazi utcák
   - Galyatető BM. üdülő  # BM Andezit Hotel
-# osm-street-filters:
+osm-street-filters:
   # átlógó utcák
+  - Kékesi út
+  - Napfény út
   # nem igazi utcák
   # parkok, sétányok
 source: survey
