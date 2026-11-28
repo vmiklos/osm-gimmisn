@@ -3,7 +3,7 @@ refstreets:
   'Kis Tisza utca': 'Kis-Tisza utca'
   'Rózsa Ferenc út': 'Rózsa út'
   'Táncsics Mihály utca': 'Táncsics Mihály út'
-  'Radwány út': 'Ságvári Endre út'
+  'Ságvári Endre út': 'Radwány út'
 street-filters:
   # tanya
   # - Bundaszárító szőlő
