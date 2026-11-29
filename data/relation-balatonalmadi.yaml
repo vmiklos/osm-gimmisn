@@ -113,9 +113,10 @@ filters:
     # 6: Bíbor köz 4 van kiírva a helyén
     invalid: ['6']
   Blaha Lujza sétány:
-    # 4: nincsenek ház
-    # 8 = Töltés utca 19
-    invalid: ['4', '8']
+    # 4: nincsen ház
+    # 6: nincsen ház
+    # 8 = Töltés utca 19, de van egy törött szám az alsó kapun
+    invalid: ['4', '6']
   Bocskai tér:
     # ez egy park
     ranges: []
@@ -144,6 +145,9 @@ filters:
   Deák Ferenc utca:
     # 4-6: Csak 4/a van kiírva
     invalid: ['4-6']
+  Derkovits Gyula utca:
+    # 9: üres telek
+    invalid: ['9']
   Dési Huber István utca:
     # táblán Dési Hubert utca, ez annyira egyértelműen hibás, hogy nem írtam át
     # 3: 3/a, 3/b
@@ -723,6 +727,7 @@ refstreets:
   'Báthory utca': 'Báthori utca'  # táblán Báthory utca
   'Berzsenyi Dániel utca': 'Berzsenyi utca'  # táblán Berzsenyi Dániel
   'Csikász lépcső': 'Csikász Imre lépcső'  # táblán Csikász lépcső
+  'Derkovits Gyula utca': 'Derkovits utca'  # táblán Derkovits Gy. utca
   'Dózsa György utca': 'Dózsa György út'  # táblán Dózsa György utca
   'Erkel Ferenc utca': 'Erkel Ferenc út'  # táblán Erkel Ferenc utca
   # 'Erdőalja út': 'Erdőalja utca'  # táblán alul Erdőalja út, felül Erdőalja utca
