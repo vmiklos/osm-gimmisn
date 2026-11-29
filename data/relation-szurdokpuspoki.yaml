@@ -1,7 +1,6 @@
 missing-streets: 'yes'
 refstreets:
   'Almási utca': 'Almási út'
-  'Laposatanya': 'Lapos tanya'
 # street-filters:
   # tanya
 # osm-street-filters:
