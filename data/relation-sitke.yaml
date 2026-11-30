@@ -5,6 +5,10 @@ filters:
       - '29' # 27 a vége
       - '37'
       - '38' # 28 a vége
+  Hegyalja utca:
+    invalid:
+      - '19' # 15 a vége
+      - '18' # 12 a vége
   Petőfi Sándor utca:
     invalid:
       - '24' # 22 a vége
