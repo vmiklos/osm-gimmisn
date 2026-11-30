@@ -6,6 +6,9 @@ filters:
       - {start: '15', end: '199'}
       - {start: '2', end: '198'}
 refstreets:
+  'Ady utca': 'Ady Endre utca'  # táblán Ady utca - https://www.openstreetmap.org/note/5552530
+  'József Attila utca': 'József Attila út'  # táblán József A. utca - https://www.openstreetmap.org/note/5552457
+  'Rózsa utca': 'Rózsa út'  # táblán Rózsa utca - https://www.openstreetmap.org/note/5553127
   'Szőnyi István utca': 'Szőnyi István út'  # táblán Szőnyi I. utca
   # kérdéses
   'Akác domb': 'Akácdomb utca'
