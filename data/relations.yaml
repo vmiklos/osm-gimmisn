@@ -206,11 +206,7 @@ ujpalota:
     osmrelation: 3237889
     refcounty: "01"
     refsettlement: "015"
-# budapest 21
-csepel-belvaros:
-    osmrelation: 3244191
-    refcounty: "01"
-    refsettlement: "021"
+# budapest 21 - összevonva
 # budapest 22 - kérésre összevonva
 # ------------------------------
 # 02 - Baranya
