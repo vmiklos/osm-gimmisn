@@ -105,6 +105,7 @@ budapest_21:
     refcounty: "01"
     refsettlement: "021"
     inactive: true
+    alias: ['csepel-belvaros']
 budapest_22:
     osmrelation: 215621
     refcounty: "01"
