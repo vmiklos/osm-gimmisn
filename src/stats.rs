@@ -123,7 +123,11 @@ fn handle_topusers(ctx: &context::Context, j: &mut serde_json::Value) -> anyhow:
     };
     let mut ret: Vec<(String, u64)> = Vec::new();
     let conn = ctx.get_database_connection()?;
-    let mut stmt = conn.prepare("select user, count from stats_topusers where date = ?1 order by cast(count as integer) desc")?;
+    let mut stmt = conn.prepare(
+        "select user, count from stats_topusers
+         where date = (select max(date) from stats_topusers where date <= ?1)
+         order by cast(count as integer) desc",
+    )?;
     let mut rows = stmt.query([&today])?;
     while let Some(row) = rows.next()? {
         let user: String = row.get(0).unwrap();
