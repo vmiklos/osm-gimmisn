@@ -27,11 +27,23 @@ use std::println as info;
 #[cfg(test)]
 use std::println as warn;
 
+/// Gets the count for a date from the stats_counts table.
+fn get_stats_count(ctx: &context::Context, date: &str) -> anyhow::Result<Option<String>> {
+    let conn = ctx.get_database_connection()?;
+    let mut stmt = conn.prepare("select count from stats_counts where date = ?1")?;
+    let mut counts = stmt.query([date])?;
+    if let Some(count) = counts.next()? {
+        let count: String = count.get(0).unwrap();
+        return Ok(Some(count));
+    }
+    Ok(None)
+}
+
 /// Generates stats for a global progressbar.
 fn handle_progress(ctx: &context::Context, j: &mut serde_json::Value) -> anyhow::Result<()> {
     let mut ret = serde_json::json!({});
-    let conn = ctx.get_database_connection()?;
     let num_ref: f64 = {
+        let conn = ctx.get_database_connection()?;
         let mut stmt = conn.prepare("select count from counts where category = 'ref'")?;
         let mut counts = stmt.query([])?;
         let count = counts.next()?.context("no count")?;
@@ -44,10 +56,7 @@ fn handle_progress(ctx: &context::Context, j: &mut serde_json::Value) -> anyhow:
         now.format(&format)?
     };
     let mut num_osm = 0_f64;
-    let mut stmt = conn.prepare("select count from stats_counts where date = ?1")?;
-    let mut counts = stmt.query([&today])?;
-    if let Some(count) = counts.next()? {
-        let count: String = count.get(0).unwrap();
+    if let Some(count) = get_stats_count(ctx, &today)? {
         num_osm = count.parse().context("failed to parse today's count")?;
     }
     // Round to 2 digits.
@@ -237,11 +246,7 @@ fn handle_daily_new(
     for day_offset in (0..=day_range).rev() {
         let day_delta = now - time::Duration::days(day_offset);
         let day = day_delta.format(&ymd)?;
-        let conn = ctx.get_database_connection()?;
-        let mut stmt = conn.prepare("select count from stats_counts where date = ?1")?;
-        let mut counts = stmt.query([&day])?;
-        if let Some(count) = counts.next()? {
-            let count: String = count.get(0).unwrap();
+        if let Some(count) = get_stats_count(ctx, &day)? {
             let count: i64 = count.parse()?;
             if prev_count > 0 {
                 ret.push((prev_day, count - prev_count));
@@ -312,12 +317,8 @@ fn handle_monthly_new(
         let month_delta = get_previous_month(&ctx.get_time().now(), month_offset)?;
         // Get the first day of each month.
         let month = month_delta.replace_day(1).unwrap().format(&ym)?;
-        let conn = ctx.get_database_connection()?;
-        let mut stmt = conn.prepare("select count from stats_counts where date = ?1")?;
         let date = format!("{month}-01");
-        let mut counts = stmt.query([&date])?;
-        if let Some(count) = counts.next()? {
-            let count: String = count.get(0).unwrap();
+        if let Some(count) = get_stats_count(ctx, &date)? {
             let count: i64 = count.parse()?;
             if prev_count > 0 {
                 ret.push((prev_month, count - prev_count));
@@ -334,11 +335,7 @@ fn handle_monthly_new(
     let now = ctx.get_time().now();
     let ymd = time::format_description::parse_borrowed::<1>("[year]-[month]-[day]")?;
     let mut month = now.format(&ymd)?;
-    let conn = ctx.get_database_connection()?;
-    let mut stmt = conn.prepare("select count from stats_counts where date = ?1")?;
-    let mut counts = stmt.query([&month])?;
-    if let Some(count) = counts.next()? {
-        let count: String = count.get(0).unwrap();
+    if let Some(count) = get_stats_count(ctx, &month)? {
         let count: i64 = count.parse()?;
         month = now.format(&ym)?;
         ret.push((month, count - prev_count));
@@ -363,11 +360,7 @@ fn handle_daily_total(
     for day_offset in (0..=day_range).rev() {
         let day_delta = now - time::Duration::days(day_offset);
         let day = day_delta.format(&ymd)?;
-        let conn = ctx.get_database_connection()?;
-        let mut stmt = conn.prepare("select count from stats_counts where date = ?1")?;
-        let mut counts = stmt.query([&day])?;
-        if let Some(count) = counts.next()? {
-            let count: String = count.get(0).unwrap();
+        if let Some(count) = get_stats_count(ctx, &day)? {
             let count: i64 = count.parse()?;
             ret.push((day.to_string(), count));
         } else {
@@ -399,11 +392,7 @@ fn handle_monthly_total(
         let mut month = month_delta.replace_day(1)?.format(&ym)?;
         let prev_month = prev_month_delta.replace_day(1).unwrap().format(&ym)?;
         let mut count_date = format!("{month}-01");
-        let conn = ctx.get_database_connection()?;
-        let mut stmt = conn.prepare("select count from stats_counts where date = ?1")?;
-        let mut counts = stmt.query([&count_date])?;
-        if let Some(count) = counts.next()? {
-            let count: String = count.get(0).unwrap();
+        if let Some(count) = get_stats_count(ctx, &count_date)? {
             let count: i64 = count.parse().unwrap();
             ret.push((prev_month.to_string(), count));
 
@@ -411,13 +400,10 @@ fn handle_monthly_total(
                 // Current month: show today's count as well.
                 month = month_delta.format(&ymd)?;
                 count_date = month;
-                let mut stmt = conn.prepare("select count from stats_counts where date = ?1")?;
-                let mut counts = stmt.query([&count_date])?;
-                let count_row = counts.next().unwrap();
+                let count_row = get_stats_count(ctx, &count_date)?;
                 // Assume that today's count is always available.
                 let count_row = count_row.unwrap();
-                let count: String = count_row.get(0).unwrap();
-                let count: i64 = count.parse().unwrap();
+                let count: i64 = count_row.parse().unwrap();
                 month = month_delta.format(&ym)?;
                 ret.push((month.to_string(), count));
             }
