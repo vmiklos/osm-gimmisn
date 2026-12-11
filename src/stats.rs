@@ -201,14 +201,15 @@ fn handle_user_total(
         let day_delta = now - time::Duration::days(day_offset);
         let day = day_delta.format(&ymd)?;
         let conn = ctx.get_database_connection()?;
-        let mut stmt = conn.prepare("select count from stats_usercounts where date = ?1")?;
+        let mut stmt = conn.prepare(
+            "select count from stats_usercounts where date <= ?1 order by date desc limit 1",
+        )?;
         let mut usercounts = stmt.query([&day])?;
         if let Some(usercount) = usercounts.next()? {
             let usercount: String = usercount.get(0).unwrap();
             ret.push((day.to_string(), usercount.parse()?));
         } else {
             warn!("handle_user_total: no such row: {day}");
-            break;
         }
     }
     j.as_object_mut()

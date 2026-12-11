@@ -315,7 +315,31 @@ fn test_handle_user_total() {
     {
         let conn = ctx.get_database_connection().unwrap();
         conn.execute_batch(
-            "insert into stats_usercounts (date, count) values ('2020-04-27', '43');",
+            "insert into stats_usercounts (date, count) values ('2020-04-27', '43');
+             insert into stats_usercounts (date, count) values ('2020-04-29', '44');",
+        )
+        .unwrap();
+    }
+    let mut j = serde_json::json!({});
+    handle_user_total(&ctx, &mut j, /*day_range=*/ 13).unwrap();
+    let usertotal = &j.as_object().unwrap()["usertotal"].as_array().unwrap();
+    assert_eq!(usertotal.len(), 14);
+    assert_eq!(usertotal[0], serde_json::json!(["2020-04-27", 43]));
+    // 2020-04-28 is missing, its value is taken from the previous available day.
+    assert_eq!(usertotal[1], serde_json::json!(["2020-04-28", 43]));
+    assert_eq!(usertotal[2], serde_json::json!(["2020-04-29", 44]));
+    // Missing days after 2020-04-29 use its value as well.
+    assert_eq!(usertotal[13], serde_json::json!(["2020-05-10", 44]));
+}
+
+/// Tests handle_user_total(): missing days before the first row are skipped.
+#[test]
+fn test_handle_user_total_missing_leading_days() {
+    let ctx = context::tests::make_test_context().unwrap();
+    {
+        let conn = ctx.get_database_connection().unwrap();
+        conn.execute_batch(
+            "insert into stats_usercounts (date, count) values ('2020-05-10', '44');",
         )
         .unwrap();
     }
@@ -323,7 +347,7 @@ fn test_handle_user_total() {
     handle_user_total(&ctx, &mut j, /*day_range=*/ 13).unwrap();
     let usertotal = &j.as_object().unwrap()["usertotal"].as_array().unwrap();
     assert_eq!(usertotal.len(), 1);
-    assert_eq!(usertotal[0], serde_json::json!(["2020-04-27", 43]));
+    assert_eq!(usertotal[0], serde_json::json!(["2020-05-10", 44]));
 }
 
 /// Tests handle_user_total(): the case when the day range is empty.
