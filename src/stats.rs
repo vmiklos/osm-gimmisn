@@ -30,7 +30,8 @@ use std::println as warn;
 /// Gets the count for a date from the stats_counts table.
 fn get_stats_count(ctx: &context::Context, date: &str) -> anyhow::Result<Option<String>> {
     let conn = ctx.get_database_connection()?;
-    let mut stmt = conn.prepare("select count from stats_counts where date = ?1")?;
+    let mut stmt =
+        conn.prepare("select count from stats_counts where date <= ?1 order by date desc limit 1")?;
     let mut counts = stmt.query([date])?;
     if let Some(count) = counts.next()? {
         let count: String = count.get(0).unwrap();

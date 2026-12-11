@@ -202,8 +202,11 @@ fn test_hanle_daily_new() {
     // (till a file is missing.)
     handle_daily_new(&ctx, &mut j, /*day_range=*/ 14).unwrap();
     let daily = &j.as_object().unwrap()["daily"].as_array().unwrap();
-    assert_eq!(daily.len(), 1);
+    assert_eq!(daily.len(), 14);
     assert_eq!(daily[0], serde_json::json!(["2020-04-26", 364]));
+    // Days without data use the previous available count, so their delta is 0.
+    assert_eq!(daily[1], serde_json::json!(["2020-04-27", 0]));
+    assert_eq!(daily[13], serde_json::json!(["2020-05-09", 0]));
 }
 
 /// Tests handle_invalid_addr_cities().
@@ -256,11 +259,14 @@ fn test_handle_monthly_new() {
     let mut j = serde_json::json!({});
     handle_monthly_new(&ctx, &mut j, /*month_range=*/ 12).unwrap();
     let monthly = &j.as_object().unwrap()["monthly"].as_array().unwrap();
-    assert_eq!(monthly.len(), 2);
+    assert_eq!(monthly.len(), 13);
     // 2019-05 start -> end
     assert_eq!(monthly[0], serde_json::json!(["2019-05", 3799]));
+    // Months without data use the previous available count, so their delta is 0.
+    assert_eq!(monthly[1], serde_json::json!(["2019-06", 0]));
+    assert_eq!(monthly[11], serde_json::json!(["2020-04", 49710]));
     // diff from last month end -> today
-    assert_eq!(monthly[1], serde_json::json!(["2020-05", 51334]));
+    assert_eq!(monthly[12], serde_json::json!(["2020-05", 1624]));
 }
 
 /// Tests handle_monthly_new(): the case when the month range is empty.
@@ -300,9 +306,21 @@ fn test_handle_monthly_new_incomplete_last_month() {
     handle_monthly_new(&ctx, &mut j, /*month_range=*/ 12).unwrap();
     let monthly = &j.as_object().unwrap()["monthly"].as_array().unwrap();
     // 1st element: 2019-05 start -> end
-    // No 2nd element, would be diff from last month end -> today
-    assert_eq!(monthly.len(), 1);
+    assert_eq!(monthly.len(), 13);
     assert_eq!(monthly[0], serde_json::json!(["2019-05", 3799]));
+    assert_eq!(monthly[11], serde_json::json!(["2020-04", 49710]));
+    // The last, incomplete month falls back to the previous available count.
+    assert_eq!(monthly[12], serde_json::json!(["2020-05", 0]));
+}
+
+/// Tests handle_monthly_new(): the case when there is no data at all.
+#[test]
+fn test_handle_monthly_new_missing_today() {
+    let ctx = context::tests::make_test_context().unwrap();
+    let mut j = serde_json::json!({});
+    handle_monthly_new(&ctx, &mut j, /*month_range=*/ 12).unwrap();
+    let monthly = &j.as_object().unwrap()["monthly"].as_array().unwrap();
+    assert_eq!(monthly.len(), 0);
 }
 
 /// Tests handle_daily_total().
@@ -319,8 +337,10 @@ fn test_handle_daily_total() {
     let mut j = serde_json::json!({});
     handle_daily_total(&ctx, &mut j, /*day_range=*/ 13).unwrap();
     let dailytotal = &j.as_object().unwrap()["dailytotal"].as_array().unwrap();
-    assert_eq!(dailytotal.len(), 1);
+    assert_eq!(dailytotal.len(), 14);
     assert_eq!(dailytotal[0], serde_json::json!(["2020-04-27", 251614]));
+    // Days without data use the previous available count.
+    assert_eq!(dailytotal[13], serde_json::json!(["2020-05-10", 251614]));
 }
 
 /// Tests handle_daily_total(): the case when the day range is empty.
@@ -399,8 +419,11 @@ fn test_handle_monthly_total() {
     let mut j = serde_json::json!({});
     handle_monthly_total(&ctx, &mut j, /*month_range=*/ 11).unwrap();
     let monthlytotal = &j.as_object().unwrap()["monthlytotal"].as_array().unwrap();
-    assert_eq!(monthlytotal.len(), 1);
-    assert_eq!(monthlytotal[0], serde_json::json!(["2019-05", 203317]))
+    assert_eq!(monthlytotal.len(), 13);
+    assert_eq!(monthlytotal[0], serde_json::json!(["2019-05", 203317]));
+    // Months without data use the previous available count.
+    assert_eq!(monthlytotal[1], serde_json::json!(["2019-06", 203317]));
+    assert_eq!(monthlytotal[12], serde_json::json!(["2020-05", 203317]));
 }
 
 /// Tests handle_monthly_total(): the case when the day range is empty.
