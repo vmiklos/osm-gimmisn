@@ -124,6 +124,31 @@ fn test_handle_topusers() {
     assert_eq!(topusers[0], serde_json::json!(["user1", 20]));
 }
 
+/// Tests handle_topusers(): the case when the stats_topusers table has no rows for today.
+#[test]
+fn test_handle_topusers_missing_today() {
+    let ctx = context::tests::make_test_context().unwrap();
+    {
+        let conn = ctx.get_database_connection().unwrap();
+        let mut stmt = conn
+            .prepare("insert into stats_topusers (date, user, count) values (?1, ?2, ?3)")
+            .unwrap();
+        for i in 0..20 {
+            stmt.execute([
+                "2020-05-09",
+                &format!("user{}", i + 1),
+                &format!("{}", 20 - i),
+            ])
+            .unwrap();
+        }
+    }
+    let mut j = serde_json::json!({});
+    handle_topusers(&ctx, &mut j).unwrap();
+    let topusers = &j.as_object().unwrap()["topusers"].as_array().unwrap();
+    assert_eq!(topusers.len(), 20);
+    assert_eq!(topusers[0], serde_json::json!(["user1", 20]));
+}
+
 /// Tests handle_topusers(): the case when the stats_topusers table has no rows for a date.
 #[test]
 fn test_handle_topusers_old_time() {
