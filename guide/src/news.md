@@ -4,6 +4,7 @@
 
 - Resolves: gh#4464 new `/map` endpoint to show the streets with missing house numbers on a
   leaflet map, linked from the missing house numbers page
+- Resolves: gh#5107 if stats has no data for today, use the most recent past day
 
 ## 26.8
 
