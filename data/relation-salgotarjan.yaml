@@ -1,7 +1,7 @@
 missing-streets: 'yes'
 refstreets:
   # 'Barack utca': 'Barackfa utca'
-  'Báthory utca': 'Báthori István út'
+  # 'Báthory utca': 'Báthori István út'
   'Bem József utca': 'Bem utca'
   'Bródy Sándor utca': 'Bródy Sándor út'
   'Bugát Pál utca': 'Bugát Pál út'
