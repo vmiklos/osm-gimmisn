@@ -5,13 +5,17 @@ filters:
     invalid: ['13', '15']
   Balatoni utca:
     # 16a: semmi sincs kiírva.
-    invalid: ['16a']
+    # 32a: semmi sincs kiírva.
+    invalid: ['16a', '32a']
   Camping utca:
     # páros oldal Alsóörs
     # páratlan max normál hászám a 17, a 19 a kemping, de alsóörsi címen fut (közös egyébként)
     invalid: ['21', '23']
+  Csuka köz:
+    # hrsz
+    invalid: ['321/9']
   Deák Ferenc utca:
-    # épülnek a házak. RESURVEY 2025-10
+    # épülnek a házak. RESURVEY 2027-03
     # 2 = Balatoni utca 23.
     # az utca elején vagy egy 12, ami nem illik a sorba és hivatalosan Balatoni utca 25.
     invalid: ['2']
@@ -37,7 +41,8 @@ filters:
     invalid: ['8', '21', '22']
   Ibolya utca:
     # 3, 5: nincs kiírva, fh. nem ismeri
-    invalid: ['3', '5']
+    # 6: új 3 házas komplexum, nincs kiírva semmi RESURVEY 2027-09
+    invalid: ['3', '5', '6']
   Királydombi utca:
     # 13: helyette 8 van kiírva. RESURVEY 2025-10
     invalid: ['13']
@@ -63,7 +68,7 @@ filters:
   Nagyhegyi út:
     show-refstreet: false
     # 100+: hrsz.
-    invalid: ['246/6', '246/7', '300/7', '323/6']
+    invalid: ['246/6', '246/7', '258/3', '300/7', '323/6']
   Sport utca:
     interpolation: all
   Szép utca:
@@ -72,6 +77,7 @@ filters:
   Pincesor út:
     show-refstreet: false
     invalid: ['278', '295/1', '299/3', '321/2']
+  # Pipacs utca 6: üres telek
   Rizling út:
     show-refstreet: false
     invalid: ['342/9']
@@ -97,13 +103,16 @@ filters:
     # 534: hrsz
     invalid: ['6b', '7', '10', '534']
   Vörösparti sor:
-    # 7: 9 van kiírva. Átszámozták az utcát. A nő szerint azért nem cseréli le a táblát mert a többiek se.
-    invalid: ['7']
+    # Átszámozták az utcát. 
+    # 7: 9 van kiírva. A nő szerint azért nem cseréli le a táblát mert a többiek se.
+    # 59-61: rég házszám, az új a 65
+    # 67: még a régi van kiírva, ami 63 RESURVEY 2027-09
+    invalid: ['7', '59', '61', '67']
   Zrínyi utca:
     # 2: helyén 4 van kiírva és ez az utolsó ház.
     # 15: nincs
     # 100+: hrsz.
-    invalid: ['2', '15', '875']
+    invalid: ['2', '15', '633', '875']
 osm-street-filters:
   # átlógó Alsóörs
   - Balaton utca
