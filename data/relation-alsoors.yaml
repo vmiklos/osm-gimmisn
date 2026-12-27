@@ -13,7 +13,8 @@ filters:
   Alkotmány utca:
     # 8 + 8/a: ezen a házon semmi sincs kiírva
     # 8/b: ezen a házon 8/a van kiírva
-    invalid: ['8b']
+    # 22/a, 22/b: csak 22 van kiírva
+    invalid: ['8b', '22a', '22b']
   Arany János utca:
     # 3: egyik ház 3, másik iker 3 és 3/I
     invalid: ['3a']
@@ -27,8 +28,9 @@ filters:
     # 5: Földhivatal szerint Sarló utca 8, régebben volt egy ház de a 3-as ház megette a területet
     invalid: ['5']
   Bartók Béla utca:
+    # 1: 1 és 1/b van kiírva, a kukán 1/a van, de nem tudni hova tartozik
     # 3: 3/a és 3/b van kiírva
-    invalid: ['3']
+    invalid: ['1a', '1c', '3', '6']
   Béke utca:
     # 3, 3a: 3 és 3/b van kiírva
     invalid: ['3a']
@@ -47,17 +49,18 @@ filters:
     # 12/a: ezen is 12 van kint, így dupla.
     # 20: Jókai Mór utca 2/1 a címe a templomnak
     # 24: 24/A és 24/B-vel hivatkozak a boltok
-    # 29, 31, 35, 37, 41, 43: nincsenek alátörések kiírva, kivéve 37/I
-    invalid: ['12a', '8','20', '24', '29/2', '29/3', '29/4', '31/2', '35d', '37/2', '37/3', '37/4', '37/5', '37v', '41/1', '41/3', '41a', '43/1', '43/2', '43/3', '43c', '43i']
+    # 29, 31, 33, 35, 37, 41, 43: nincsenek alátörések kiírva, kivéve 37/I
+    invalid: ['12a', '8', '20', '24', '29/2', '29/3', '29/4', '31/2', '31c', '33d', '35d', '37/2', '37/3', '37/4', '37/5', '37v', '41/1', '41/3', '41a', '43/1', '43/2', '43/3', '43c', '43i']
   Erkel Ferenc utca:
     # 54/b: csak 54 van kiírva
     # 59: csak páros oldal van, páratlan oldalon szántóföld és Lovashoz tartozik
     invalid: ['54b', '59']
   Fábián József utca:
     # 8/a, 8/b: csak sima 8 van
+    # 9: 7-5 van kiírva az 5 és 11 közti sarokban lévő ház kapujára
     # 17/a, 17/b: csak sima 17 van
     # 13: 13/a, 13/b van kiírva
-    invalid: ['8a', '8b', '13', '17a', '17b']
+    invalid: ['8a', '8b', '9', '13', '17a', '17b']
   Felsőmáli út:
     # 25: nincs kiírva
     invalid: ['25']
@@ -90,6 +93,9 @@ filters:
     # 13: a ház egyik felén 13/a van kiírva
     # 21: 21/a és 21/b van kiírva
     invalid: ['11a', '11b', '13', '21']
+  Kalász utca:
+    # 17: A házakra 17/A és 17/B van kiírva, a kapun lévő postaládákon 17/A, 17 van kiírva
+    invalid: ['17']
   Katona József utca:
     # 4/b: 4/I van kiírva a kis háznál, a nagy házon semmi
     invalid: ['4b']
@@ -140,7 +146,9 @@ filters:
     # 16/a: 16 van kiírva
     # 39/a: 39 van kiírva
     # 48/a, 48/b: csak 48 van kiírva
-    invalid: ['16a', '39a', '48a', '48b']
+    # 50/a, 50/b: csak 50 van kiírva
+    # 57/a, 57/b: 57/1 és 57/b van kiírva
+    invalid: ['16a', '39a', '48a', '48b', '50a', '50b', '57a']
   Merse út:
     # 5: nincs kiírva, földhivatal nem tartja nyilván
     invalid: ['5']
@@ -248,6 +256,7 @@ filters:
     show-refstreet: false
   Vöröskő utca:
     # Régi név: Úttörő utca
+    # 11, 13: temető parkolója, nincs épület
     # 22/a: 22 van kiírva
     # 28/a, 28/b: 28 van kiírva
     # 36,38,42: 32 az utolsó páros, a többi szám átkerült a Templom utcára
