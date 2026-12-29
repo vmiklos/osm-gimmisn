@@ -63,8 +63,9 @@ filters:
     invalid: ['236']
   Mandula út:
     show-refstreet: false
+    # 28: nincs ilyen kiírva
     # 100+: hrsz.
-    invalid: ['236/1', '247/1', '252/3', '254']
+    invalid: ['28', '236/1', '247/1', '252/3', '254']
   Nagyhegyi út:
     show-refstreet: false
     # 100+: hrsz.
