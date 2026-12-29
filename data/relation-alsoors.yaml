@@ -62,8 +62,9 @@ filters:
     # 13: 13/a, 13/b van kiírva
     invalid: ['8a', '8b', '9', '13', '17a', '17b']
   Felsőmáli út:
+    # 2: nincs kiírva
     # 25: nincs kiírva
-    invalid: ['25']
+    invalid: ['2', '25']
   Fogoly köz:
     # nincsenek kiírva házszámok az utcában
     invalid: ['2']
@@ -81,7 +82,8 @@ filters:
     # 19, 21: nincs nyoma
     # 28/*: csak 1 kapun van szám, ott 28 van kint
     # 60/b: nincs
-    invalid: ['1i', '2', '5', '6', '10', '19', '21', '28/1', '28a', '28b', '28c', '60b', '64a', '64b', '64c', '64d']
+    # 62/a: nincs, RESURVEY 2027-09 vmi épül (elvileg 60/a, b, c az eddig elkészülttel, amin nincs kint szám)
+    invalid: ['1i', '2', '5', '6', '10', '19', '21', '28/1', '28a', '28b', '28c', '60b', '62a', '64a', '64b', '64c', '64d']
   Gárdonyi Géza utca:
     # 34: utolsó kiírt páros 14 és egy sarki ház van amint nincs szám
     invalid: ['34']
@@ -121,7 +123,8 @@ filters:
     invalid: ['18']
   Kisfaludy Sándor utca:
     # 2: nincs kiírva semmi a 2 ikerházon, csak 1 kft. neve
-    invalid: ['2']
+    # 20: régi házszám, az új 24/a
+    invalid: ['2', '20']
   Loki út:
     # 47/a = Szilvás köz 8
     # 48 = 32 van kírva
@@ -163,8 +166,9 @@ filters:
     # 28-30: csak 28 van kiírva
     invalid: ['30']
   Nyírfa köz:
-    # 4, 6: nincs kiírva
-    invalid: ['6']
+    # 4: hivatalos helyén lévő házban egy 5-ös van az ablakba támasztva
+    # 6: nincs kiírva
+    invalid: ['4', '6']
   Nyúl sétány:
     # 8: nincs kiírva
     invalid: ['8']
@@ -180,6 +184,9 @@ filters:
   Pincesor utca:
     # 1: nincs
     invalid: ['1']
+  Pipacs utca:
+    # 3/a, 3/b: csak 3 van kiírva
+    invalid: ['3a', '3b']
   Római út:
     # Hrsz 1066-os telek földhivatal szerint a 61-85 közötti házszámok. RESURVEY 2026
     # A telken 4 ház van, az egyiken 1066/6 van kiírva, a többin semmi.
