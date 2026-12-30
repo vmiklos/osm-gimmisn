@@ -156,7 +156,8 @@ filters:
     show-refstreet: false
     # 13-15: csak 13 van kiírva
     # 18/a: 18/b van kiírva
-    invalid: ['15', '18a']
+    # 82: 80 után 84
+    invalid: ['15', '18a', '82']
   Dr. Lenkei Vilmos utca:
     # 1: 1/a és 1/b van
     invalid: ['1']
@@ -370,6 +371,9 @@ filters:
     # 38: 40/a és 40/b van kiírva, 38 a 36-os házon van
     # 26: 26/a van kiírva
     invalid: ['26', '48']
+  Kossuth utca:
+    # 8-10: csak 8 van kiírva
+    invalid: ['10']
   Kölcsey Ferenc utca:
     show-refstreet: false
   Könyök utca:
