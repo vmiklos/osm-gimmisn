@@ -101,6 +101,9 @@ filters:
   Katona József utca:
     # 4/b: 4/I van kiírva a kis háznál, a nagy házon semmi
     invalid: ['4b']
+  Kisloki utca:
+    # 17: nincs kiírva
+    invalid: ['17']
   Kossuth Lajos utca:
     # 16: 12 (nincs kiírva) után 20 jön (kiírva)
     # 21/I: 21/1-nek jelölve
@@ -111,7 +114,8 @@ filters:
     # az utca elején teljes káosz a páros oldalon
     # 25/1, 25/a, 25/b: csak 25 van kiírva, a következő házon nincs szám
     # 36-38: 38 nincs, csak 36 van kiírva
-    invalid: ['25/1', '25a', '25b', '38']
+    # 97: nincs kiírva, a Sas utcánál lévő házakon nincs házszám
+    invalid: ['25/1', '25a', '25b', '38', '97']
   Honvéd utca:
     # 22: max páros a 20, utána van egy telek aminek innen nincs bejárata
     invalid: ['22']
