@@ -445,7 +445,8 @@ filters:
     invalid: ['3', '15']
   Mátyás király utca:
     # 16/a: 16/b van kiírva = HÉSZ
-    invalid: ['16a']
+    # 68: nincs. RESURVEY 2027-09
+    invalid: ['16a', '68']
   Meredek utca:
     # 3/a: csak 3 van kiírva
     invalid: ['3a']
