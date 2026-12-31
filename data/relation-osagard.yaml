@@ -1,0 +1,6 @@
+missing-streets: 'yes'
+source: survey
+refstreets:
+  # kérdéses
+  'Rákóczi utca': 'Rákóczi út'
+inactive: true
