@@ -305,6 +305,8 @@ refstreets:
   'Kinizsi Pál utca': 'Kinizsi utca'  # kék-sárga javítva, de a régi táblák is kint vannak
   # 'Petőfi Sándor köz': 'Petőfi köz'  # Petőfi köz van kint, a földhivatalban is így van
   'Vörösmarty Mihály utca': 'Vörösmarty utca'
+  # nincs tábla
+  'Varázserdő utca': 'Varázserdő út'
 street-filters:
   - Halacs dűlő  # már utcákra osztva - 119/2018 (IX. 13) határozatban törölve
   - Muskotályos utca  # hibás -> Muskotályos köz - 119/2018 (IX. 13) határozatban törölve
