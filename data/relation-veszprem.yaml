@@ -19,7 +19,9 @@ filters:
     invalid: ['2', '2b', '7', '11/4', '11d', '13a', '26/3','26a', '26b', '26c', '26d', '44d', '50b', '51a', '51c', '52/1', '53a', '53d', '54a-d', '55b', '55c', '55e', '56c', '57e', '58b', '60a']
   Akácfa utca:
     # 1-43, 2-50
-    invalid: ['73']
+    # 28: 28/1, 28/2
+    # 30/a-d: ajtók, a postaládákon szerepel csak, a házon 30 van.
+    invalid: ['28', '30a', '30b', '30c', '30d', '73']
   Alsóharaszt utca:
     # 1/a: nincs, csak sima 1
     # 10/b: nincs, csak sima 10
@@ -41,6 +43,9 @@ filters:
     ranges:
       - {start: '1', end: '99'}
       - {start: '2', end: '28'}
+  Batsányi János utca:
+    # 4/a: csak sima 4 van
+    invalid: ['4a']
   Baláca sor:
     # 18: 17 van kint itt is, így dupla. 2 irányból épülek a házak: egyik irány számozás kettesével 23-21-19-17, a másikból viszont egyesével számozták 15,16,17
     invalid: ['18']
@@ -107,8 +112,10 @@ filters:
     invalid: ['60a', '60b']
   Hársfa utca:
     # 1-55, 2-48
+    # 1: 1/1 és 1/2 van
+    # 29/a, 29/b: csak sima 29 van.
     # 41/a: 41 és 41/b az ikerház 2 felén
-    invalid: ['41a', '85']
+    invalid: ['1', '29a', '29b', '41a', '85']
   Hamuház utca:
     # 2-14 része most Prépost utca, viszont házszámokat tekintve a 2-nél Hamuház utca, a 12-nél Prépost utca szerepel a táblán
     # 4, 14 = Prépost utca 4, 14
@@ -230,6 +237,9 @@ filters:
   Pásztor utca:
     # 7/a, 7/b: bár több házrész van, de csak 7 van kiírva
     invalid: ['7a', '7b']
+  Petőfi Sándor utca:
+    # 27: max házszám a 25, a többi ház a másik utcákra van számozva
+    invalid: ['27']
   Pipacs utca:
     # 22: kiírva nincs, valamit építkeznek. RESURVEY 2026
     invalid: ['22']
@@ -248,10 +258,12 @@ filters:
     # 26: 26/A, 26/B
     invalid: ['24', '26']
   Rozmaring utca:
-    # 28a: nincs, 28 és 28/1 van.
-    # 34a: nincs, csak sima 34.
     # 14/2, 14/a-14/d: csak sima 14 van
-    invalid: ['14/2', '14a', '14b', '14c', '14d', '28a', '34a']
+    # 28a: nincs, 28 és 28/1 van.
+    # 34/a: nincs, csak sima 34.
+    # 35/a: nincs, csak sima 35.
+    # 41/2: nincs, csak sima 41, hiába ikerház, mindkét felén 41 van.
+    invalid: ['14/2', '14a', '14b', '14c', '14d', '28a', '34a', '35a', '41/2']
   Sáfrány utca:
     # 1-11-ig sorházak, egyedi számok nincsenek, 2/a formában vannak fent pontként, ezért ezek nincsenek: 3,4,6,7,8,11
     # 6/6, 11/1: 6/f és 11/a formában szerepel
@@ -282,6 +294,11 @@ filters:
     # 13a: a házon semmi sincs kiírva
     # 22: 22/1 és 22/2 van táblázva
     invalid: ['8/2', '13a', '22']
+  Szófia utca:
+    # 3/b: csak sima 3 van
+    # 6/1: csak sima 6 van
+    # 15/2: csak sima 15 van
+    invalid: ['3b', '6/1', '15/2']
   Szőlőhegy utca:
     invalid: ['6/2', '6c']
   Szűcs utca:
