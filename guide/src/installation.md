@@ -24,7 +24,11 @@ dnf install openssl-devel
 dnf install sqlite-devel
 ```
 
-If the `npm` version in your distribution is too old: `sudo npm install -g n && sudo n stable`.
+- If the `npm` version in your distribution is too old: `sudo npm install -g n && sudo n stable`
+or
+Use Fast Node Manager (fnm) to update node.js:
+   - Install Fast Node Manager (run as local user non root): `curl -fsSL https://fnm.vercel.app/install | bash`
+   - Update node.js to 22 `fnm install 22``
 
 - Clone the repo:
 
