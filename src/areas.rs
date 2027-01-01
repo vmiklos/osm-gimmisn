@@ -349,10 +349,10 @@ pub enum RelationLintSource {
     Invalid,
 }
 
-impl TryFrom<&str> for RelationLintSource {
-    type Error = anyhow::Error;
+impl std::str::FromStr for RelationLintSource {
+    type Err = anyhow::Error;
 
-    fn try_from(value: &str) -> Result<Self, Self::Error> {
+    fn from_str(value: &str) -> Result<Self, Self::Err> {
         match value {
             "range" => Ok(RelationLintSource::Range),
             "invalid" => Ok(RelationLintSource::Invalid),
@@ -377,10 +377,10 @@ pub enum RelationLintReason {
     OutOfRange,
 }
 
-impl TryFrom<&str> for RelationLintReason {
-    type Error = anyhow::Error;
+impl std::str::FromStr for RelationLintReason {
+    type Err = anyhow::Error;
 
-    fn try_from(value: &str) -> Result<Self, Self::Error> {
+    fn from_str(value: &str) -> Result<Self, Self::Err> {
         match value {
             "created-in-osm" => Ok(RelationLintReason::CreatedInOsm),
             "deleted-from-ref" => Ok(RelationLintReason::DeletedFromRef),

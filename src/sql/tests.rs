@@ -29,7 +29,7 @@ fn test_ignore_primary_key_constraint_mapped_to_ok() {
     let ret = ignore_primary_key_constraint(Err(rusqlite::Error::SqliteFailure(
         rusqlite::ffi::Error {
             code: rusqlite::ErrorCode::Unknown,
-            extended_code: 0,
+            extended_code: std::num::NonZeroI32::new(1).unwrap(),
         },
         None,
     )));
@@ -43,7 +43,8 @@ fn test_ignore_primary_key_constraint_err() {
     let ret = ignore_primary_key_constraint(Err(rusqlite::Error::SqliteFailure(
         rusqlite::ffi::Error {
             code: rusqlite::ErrorCode::ConstraintViolation,
-            extended_code: rusqlite::ffi::SQLITE_CONSTRAINT_PRIMARYKEY,
+            extended_code: std::num::NonZeroI32::new(rusqlite::ffi::SQLITE_CONSTRAINT_PRIMARYKEY)
+                .unwrap(),
         },
         None,
     )));
