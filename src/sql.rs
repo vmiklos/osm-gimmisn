@@ -372,13 +372,12 @@ pub fn ignore_primary_key_constraint(
     result: Result<usize, rusqlite::Error>,
 ) -> Result<(), rusqlite::Error> {
     match result {
-        Err(rusqlite::Error::SqliteFailure(
-            rusqlite::ffi::Error {
-                code: rusqlite::ErrorCode::ConstraintViolation,
-                extended_code: rusqlite::ffi::SQLITE_CONSTRAINT_PRIMARYKEY,
-            },
-            _,
-        )) => Ok(()),
+        Err(rusqlite::Error::SqliteFailure(err, _))
+            if err.code == rusqlite::ErrorCode::ConstraintViolation
+                && err.extended_code.get() == rusqlite::ffi::SQLITE_CONSTRAINT_PRIMARYKEY =>
+        {
+            Ok(())
+        }
         Err(err) => Err(err),
         Ok(_) => Ok(()),
     }

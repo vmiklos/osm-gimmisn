@@ -3481,17 +3481,17 @@ fn test_relations_is_inactive_no_osm_streets() {
     assert!(actual.is_empty());
 }
 
-/// Tests RelationLintSource::try_from().
+/// Tests RelationLintSource::from_str().
 #[test]
-fn test_relation_lint_source_try_from() {
-    let result = RelationLintSource::try_from("test");
+fn test_relation_lint_source_from_str() {
+    let result = "test".parse::<RelationLintSource>();
     assert_eq!(result.is_err(), true);
 }
 
-/// Tests RelationLintReason::try_from().
+/// Tests RelationLintReason::from_str().
 #[test]
-fn test_relation_lint_reason_try_from() {
-    let result = RelationLintReason::try_from("test");
+fn test_relation_lint_reason_from_str() {
+    let result = "test".parse::<RelationLintReason>();
     assert_eq!(result.is_err(), true);
 }
 

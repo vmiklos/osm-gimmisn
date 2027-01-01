@@ -259,15 +259,13 @@ fn missing_housenumbers_view_lints(
         while let Some(lint) = lints.next()? {
             let mut cells: Vec<yattag::Doc> = Vec::new();
             let street: String = lint.get(0).unwrap();
-            let source =
-                areas::RelationLintSource::try_from(lint.get::<_, String>(1).unwrap().as_str())?;
+            let source: areas::RelationLintSource = lint.get::<_, String>(1).unwrap().parse()?;
             let source_string = match source {
                 areas::RelationLintSource::Range => tr("street ranges"),
                 areas::RelationLintSource::Invalid => tr("invalid housenumbers"),
             };
             let housenumber: String = lint.get(2).unwrap();
-            let reason =
-                areas::RelationLintReason::try_from(lint.get::<_, String>(3).unwrap().as_str())?;
+            let reason: areas::RelationLintReason = lint.get::<_, String>(3).unwrap().parse()?;
             let id: String = lint.get(4).unwrap();
             let object_type: String = lint.get(5).unwrap();
             let reason_string = match reason {
