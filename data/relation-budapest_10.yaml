@@ -44,11 +44,12 @@ osm-street-filters:
   - Reménység Szigete
   - Sportliget
   - Szabadidőpark
-  # Kerülethatáron lévő utcák
+  # Kerülethatáron lévő és átlógó utcák
   - 527. utca
   - Alsó erdősor
   - Fogarasi út
   - Forrásmajori dűlőút
+  - Helikopter út
   - Nagy Lajos király útja
   - Tünde utca
   - Vak Bottyán utca
