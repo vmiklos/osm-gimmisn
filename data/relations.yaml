@@ -362,6 +362,10 @@ fule:
     osmrelation: 1458114
     refcounty: "07"
     refsettlement: "031"
+gant:
+    osmrelation: 1321964
+    refcounty: "07"
+    refsettlement: "032"
 gardony:
     osmrelation: 1418516  # Gárdony egész
     refcounty: "07"
